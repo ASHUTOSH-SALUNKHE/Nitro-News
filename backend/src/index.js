@@ -31,7 +31,7 @@ app.use('/api/getsavednews',getSavedNewsId)
 
 
 if (process.env.NODE_ENV === "production") {
-  app.use(express.static(path.join(__dirname, "../Frontend/dist")));
+  app.use(express.static(path.join(__dirname, "../frontend/dist")));
 
   // Fallback for React Router
   app.get("/*splat", (req, res) => {
