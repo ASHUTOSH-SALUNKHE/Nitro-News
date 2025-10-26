@@ -17,28 +17,28 @@ const app = express();
 const port = 3000;
 
 app.use(express.json());
-app.use(cors({
-    origin : 'http://localhost:5173',
-    credentials : true
-}))
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+  })
+);
 
-app.use('/api/signin',SignIn)
-app.use('/api/login',Login)
+app.use("/api/signin", SignIn);
+app.use("/api/login", Login);
 
-app.use('/api/getnews',getNews)
-app.use('/api/setnews',setNews)
-app.use('/api/getsavednews',getSavedNewsId)
-
+app.use("/api/getnews", getNews);
+app.use("/api/setnews", setNews);
+app.use("/api/getsavednews", getSavedNewsId);
 
 if (process.env.NODE_ENV === "production") {
-  app.use(express.static(path.join(__dirname, "../frontend/dist")));
+  app.use(express.static(path.join(__dirname, "../../frontend/dist")));
 
   // Fallback for React Router
   app.get("/*splat", (req, res) => {
-    res.sendFile(path.join(__dirname, "../frontend/dist/index.html"));
+    res.sendFile(path.join(__dirname, "../../frontend/dist/index.html"));
   });
 }
-
 
 // Start server if not in test mode
 if (process.env.NODE_ENV !== "test") {
